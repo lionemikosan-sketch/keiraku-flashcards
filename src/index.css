@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #07080c;
+    color: #f6f5f1;
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* 黒地に経絡色がほのかに滲む没入背景 */
+  .app-bg {
+    position: relative;
+    min-height: 100%;
+    background:
+      radial-gradient(1100px 720px at 12% -10%, rgba(251, 91, 120, 0.14), transparent 60%),
+      radial-gradient(1000px 700px at 100% 0%, rgba(245, 165, 36, 0.1), transparent 55%),
+      radial-gradient(1200px 800px at 50% 120%, rgba(31, 210, 155, 0.1), transparent 60%),
+      radial-gradient(900px 600px at 85% 100%, rgba(167, 139, 250, 0.1), transparent 55%),
+      #07080c;
+  }
+
+  /* かすかなグレインで安っぽさを消す */
+  .app-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  ::selection {
+    background: rgba(245, 165, 36, 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: theme('fontFamily.serif');
+    font-feature-settings: 'palt' 1;
+  }
+
+  /* ── 3D フリップ ───────────────────────────── */
+  .flip-scene {
+    perspective: 1800px;
+  }
+  .flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.3, 1);
+    will-change: transform;
+  }
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+
+  /* 押し心地のある主要ボタン */
+  .press {
+    transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+      border-color 0.2s ease, color 0.2s ease;
+  }
+  .press:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  /* キラッと光るシマー（完璧バッジなど） */
+  .shimmer-gold {
+    background: linear-gradient(
+      100deg,
+      #d4a017 0%,
+      #fbbf24 20%,
+      #fff3c4 38%,
+      #fbbf24 55%,
+      #d4a017 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@layer utilities {
+  .tap-highlight-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
