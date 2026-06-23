@@ -65,7 +65,18 @@ src/
   App.tsx, main.tsx, types.ts, index.css
 ```
 
-## デプロイ（任意）
+## 公開 / デプロイ
 
-GitHub Pages のプロジェクトサイトとして配信する場合、`vite.config.ts` の `BASE` を
-リポジトリ名（例: `/keiraku-flashcards/`）に合わせてください（本番ビルド時のみ適用）。
+**公開URL: https://lionemikosan-sketch.github.io/keiraku-flashcards/**
+
+GitHub Pages の `gh-pages` ブランチ（ビルド成果物）で配信しています。
+更新を反映するには、変更を `main` に push したうえで:
+
+```bash
+~/.local/bin/npm run deploy   # ビルド → gh-pages ブランチへ自動 push
+```
+
+`vite.config.ts` の `BASE`（`/keiraku-flashcards/`）はリポジトリ名と一致させる必要があります（本番ビルド時のみ適用）。
+
+> 補足: GitHub Actions による自動デプロイにしたい場合は、トークンに `workflow` スコープを付与
+> （`gh auth refresh -s workflow`）してから `.github/workflows/deploy.yml` を追加してください。
